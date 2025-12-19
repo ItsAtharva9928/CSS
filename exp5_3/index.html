@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html ng-app="formApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation using ng-click</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="FormController">
+
+<h3>Registration Form</h3>
+
+<form name="regForm" novalidate>
+
+  <!-- Textbox -->
+  Name:
+  <input type="text"
+         name="name"
+         ng-model="user.name"
+         required>
+  <span ng-show="submitted && regForm.name.$error.required">
+    Name is required
+  </span>
+
+  <br><br>
+
+  <!-- Email -->
+  Email:
+  <input type="email"
+         name="email"
+         ng-model="user.email"
+         required>
+  <span ng-show="submitted && regForm.email.$invalid">
+    Valid email required
+  </span>
+
+  <br><br>
+
+  <!-- Number -->
+  Age:
+  <input type="number"
+         name="age"
+         ng-model="user.age"
+         min="18"
+         required>
+  <span ng-show="submitted && regForm.age.$invalid">
+    Age must be 18+
+  </span>
+
+  <br><br>
+
+  <!-- Radio Button -->
+  Gender:
+  <input type="radio" ng-model="user.gender" value="Male" required> Male
+  <input type="radio" ng-model="user.gender" value="Female"> Female
+  <span ng-show="submitted && !user.gender">
+    Gender is required
+  </span>
+
+  <br><br>
+
+  <!-- Dropdown -->
+  Course:
+  <select ng-model="user.course" required>
+    <option value="">Select</option>
+    <option>Computer Engineering</option>
+    <option>Mechanical Engineering</option>
+    <option>Civil Engineering</option>
+  </select>
+  <span ng-show="submitted && !user.course">
+    Course required
+  </span>
+
+  <br><br>
+
+  <button type="button" ng-click="submitForm()">
+    Submit
+  </button>
+
+</form>
+
+<script>
+  angular.module('formApp', [])
+    .controller('FormController', function ($scope) {
+
+      $scope.user = {};
+      $scope.submitted = false;
+
+      $scope.submitForm = function () {
+        $scope.submitted = true;
+
+        if ($scope.regForm.$valid &&
+            $scope.user.gender &&
+            $scope.user.course) {
+          alert('Form submitted successfully');
+        }
+      };
+
+    });
+</script>
+
+</body>
+</html>

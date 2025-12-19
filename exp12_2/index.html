@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html ng-app="nestedApp">
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="ParentCtrl">
+
+<h3>Parent Controller</h3>
+<p>College: {{ college }}</p>
+
+<div ng-controller="ChildCtrl">
+  <h3>Child Controller</h3>
+  <p>College (from parent): {{ college }}</p>
+  <p>Student Name: {{ studentName }}</p>
+</div>
+
+<script>
+  angular.module('nestedApp', [])
+    .controller('ParentCtrl', function ($scope) {
+      $scope.college = 'ABC College';
+    })
+    .controller('ChildCtrl', function ($scope) {
+      $scope.studentName = 'ABC';
+    });
+</script>
+
+</body>
+</html>

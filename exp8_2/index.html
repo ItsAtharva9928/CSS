@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html ng-app="currencyApp">
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="CurrencyCtrl">
+
+Amount:
+<input type="number" ng-model="amount">
+
+<br><br>
+
+<p>
+  Currency Format:
+  {{ amount | currency }}
+</p>
+
+<script>
+  angular.module('currencyApp', [])
+    .controller('CurrencyCtrl', function ($scope) {
+      $scope.amount = null;
+    });
+</script>
+
+</body>
+</html>

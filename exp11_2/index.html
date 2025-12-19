@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html ng-app="employeeApp">
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    .odd-row { background-color: lightgreen; }
+    table { border-collapse: collapse; width: 60%; }
+    th, td { border: 1px solid black; padding: 8px; }
+  </style>
+</head>
+
+<body ng-controller="EmployeeCtrl">
+
+<h3>Employee Details</h3>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Salary</th>
+  </tr>
+
+  <tr ng-repeat="e in employees"
+      ng-class-odd="'odd-row'">
+    <td>{{ e.name }}</td>
+    <td>{{ e.dept }}</td>
+    <td>{{ e.salary }}</td>
+  </tr>
+</table>
+
+<script>
+  angular.module('employeeApp', [])
+    .controller('EmployeeCtrl', function ($scope) {
+      $scope.employees = [
+        {name:'Emp1', dept:'HR', salary:30000},
+        {name:'Emp2', dept:'IT', salary:35000},
+        {name:'Emp3', dept:'IT', salary:40000},
+        {name:'Emp4', dept:'Sales', salary:28000},
+        {name:'Emp5', dept:'HR', salary:32000},
+        {name:'Emp6', dept:'IT', salary:45000},
+        {name:'Emp7', dept:'Sales', salary:30000},
+        {name:'Emp8', dept:'HR', salary:33000},
+        {name:'Emp9', dept:'IT', salary:50000},
+        {name:'Emp10', dept:'Sales', salary:36000}
+      ];
+    });
+</script>
+
+</body>
+</html>

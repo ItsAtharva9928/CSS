@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html ng-app="staffApp">
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    .even-row { background-color: lightgreen; }
+    table { border-collapse: collapse; width: 60%; }
+    th, td { border: 1px solid black; padding: 8px; }
+  </style>
+</head>
+
+<body ng-controller="StaffCtrl">
+
+<h3>Staff Details</h3>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Role</th>
+    <th>Experience</th>
+  </tr>
+
+  <tr ng-repeat="s in staff"
+      ng-class-even="'even-row'">
+    <td>{{ s.name }}</td>
+    <td>{{ s.role }}</td>
+    <td>{{ s.exp }} yrs</td>
+  </tr>
+</table>
+
+<script>
+  angular.module('staffApp', [])
+    .controller('StaffCtrl', function ($scope) {
+      $scope.staff = [
+        {name:'S1', role:'Clerk', exp:2},
+        {name:'S2', role:'Manager', exp:8},
+        {name:'S3', role:'Assistant', exp:3},
+        {name:'S4', role:'Clerk', exp:4},
+        {name:'S5', role:'Supervisor', exp:6},
+        {name:'S6', role:'Clerk', exp:1},
+        {name:'S7', role:'Manager', exp:10},
+        {name:'S8', role:'Assistant', exp:5},
+        {name:'S9', role:'Supervisor', exp:7},
+        {name:'S10', role:'Clerk', exp:2}
+      ];
+    });
+</script>
+
+</body>
+</html>

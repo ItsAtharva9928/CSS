@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html ng-app="eventApp">
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    .box {
+      width: 300px;
+      height: 150px;
+      border: 2px solid black;
+      margin-top: 10px;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body ng-controller="EventCtrl">
+
+<h3>AngularJS Event Handling</h3>
+
+<!-- 1. Change button color on click -->
+<button
+  ng-click="changeColor()"
+  ng-style="{ 'background-color': btnColor }">
+  Click Me
+</button>
+
+<hr>
+
+<!-- 2. Count key presses -->
+Enter Text:
+<input type="text"
+       ng-keypress="countKey()">
+
+<p>Key Press Count: {{ keyCount }}</p>
+
+<hr>
+
+<!-- 3. Display mouse coordinates -->
+<div class="box"
+     ng-mousemove="showCoords($event)"
+     ng-mousedown="eventType='Mouse Down'"
+     ng-mouseenter="eventType='Mouse Enter'"
+     ng-mouseleave="eventType='Mouse Leave'">
+
+  <p>Event: {{ eventType }}</p>
+  <p>X: {{ x }}</p>
+  <p>Y: {{ y }}</p>
+
+</div>
+
+<script>
+  angular.module('eventApp', [])
+    .controller('EventCtrl', function ($scope) {
+
+      // Button color
+      $scope.btnColor = 'lightgray';
+      $scope.changeColor = function () {
+        $scope.btnColor = 'lightgreen';
+      };
+
+      // Key press count
+      $scope.keyCount = 0;
+      $scope.countKey = function () {
+        $scope.keyCount++;
+      };
+
+      // Mouse events
+      $scope.x = 0;
+      $scope.y = 0;
+      $scope.eventType = '';
+
+      $scope.showCoords = function (event) {
+        $scope.x = event.clientX;
+        $scope.y = event.clientY;
+        $scope.eventType = 'Mouse Move';
+      };
+
+    });
+</script>
+
+</body>
+</html>

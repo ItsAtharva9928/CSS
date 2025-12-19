@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html ng-app="examApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Exam Registration</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ExamController">
+
+<h3>Student Exam Registration</h3>
+
+<form name="examForm" ng-submit="register()">
+
+  <!-- Student Name -->
+  Name:
+  <input type="text"
+         name="name"
+         ng-model="student.name"
+         required>
+  <span ng-show="examForm.$submitted && examForm.name.$error.required">
+    Name is required
+  </span>
+
+  <br><br>
+
+  <!-- Roll Number -->
+  Roll No:
+  <input type="text"
+         name="roll"
+         ng-model="student.roll"
+         required>
+  <span ng-show="examForm.$submitted && examForm.roll.$error.required">
+    Roll number is required
+  </span>
+
+  <br><br>
+
+  <!-- Subject -->
+  Subject:
+  <select name="subject"
+          ng-model="student.subject"
+          required>
+    <option value="">Select</option>
+    <option>Management</option>
+    <option>Emerging Trends in Computer Engineering</option>
+    <option>Mobile application development</option>
+    <option>Client Side Scripting</option>
+    <option>Machine Learning</option>
+    <option>Software Testing</option>
+  </select>
+  <span ng-show="examForm.$submitted && examForm.subject.$error.required">
+    Subject is required
+  </span>
+
+  <br><br>
+
+  <!-- Semester -->
+  Semester:
+  <input type="number"
+         name="semester"
+         ng-model="student.semester"
+         min="1"
+         max="6"
+         required>
+  <span ng-show="examForm.$submitted && examForm.semester.$invalid">
+    Semester must be 1–6
+  </span>
+
+  <br><br>
+
+  <button type="submit">Register</button>
+
+</form>
+
+<script>
+  angular.module('examApp', [])
+    .controller('ExamController', function ($scope) {
+      $scope.student = {};
+
+      $scope.register = function () {
+        if ($scope.examForm.$valid) {
+          alert('Registration successful');
+        }
+      };
+    });
+</script>
+
+</body>
+</html>
