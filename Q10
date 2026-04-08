@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+<h3>Student Registration</h3>
+<form name="stuForm">
+Name: 
+<input type="text" ng-model="stu.name">
+<span ng-show="stuForm.name.$touched && stuForm.name.$invalid">Required</span><br><br>
+
+Roll no:
+<input type="text" ng-model="stu.rollno">
+<span ng-show="stuForm.rollno.$touched && stuForm.rollno.$invalid">Required</span><br><br>
+
+Gender: 
+<input type="radio" name="g" ng-model="stu.gender" value="Male">Male
+<input type="radio" name="g" ng-model="stu.gender" value="Female">Female<br><br>
+
+
+Subject: 
+<input type="checkbox" ng-model="stu.java">Java
+<input type="checkbox" ng-model="stu.python">Python<br><br>
+Department:
+<select ng-model="stu.department">
+  <option value="">Select Department</option>
+  <option value="CO">CO</option>
+  <option value="ME">ME</option>
+</select><br><br>
+<span ng-show="stuForm.department.$touched && stuForm.department.$invalid">Required</span><br><br>
+<button type="button">Submit</button>
+</form>
+<h3>Entered Details</h3>
+Name: {{stu.name}}<br>
+Roll no: {{stu.rollno}}<br>
+Gender: {{stu.gender}}<br>
+Java: {{stu.java}}<br>
+Python: {{stu.python}}<br>
+Department: {{stu.department}}<br>
+
+<script>
+angular.module("myApp", [])
+.controller("myCtrl", function($scope){
+    $scope.stu = {};
+});
+</script>
+
+</body>
+</html>

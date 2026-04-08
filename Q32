@@ -1,0 +1,22 @@
+import React, { useState } from "react";
+
+function App() {
+  const [color, setColor] = useState("lightblue");
+
+  return (
+    <div
+      style={{
+        backgroundColor: color,
+        height: "200px",
+        textAlign: "center",
+        paddingTop: "50px",
+      }}
+    >
+      <button onClick={() => setColor("lightgreen")}>
+        Change Color
+      </button>
+    </div>
+  );
+}
+
+export default App;

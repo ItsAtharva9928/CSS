@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<table border="1">
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Salary</th>
+</tr>
+
+<tr ng-repeat="e in emp">
+<td>{{e.id}}</td>
+<td>{{e.name}}</td>
+<td>{{e.salary}}</td>
+</tr>
+
+</table>
+
+<script>
+angular.module("myApp", [])
+.controller("myCtrl", function($scope){
+    $scope.emp = [
+        {id:1,name:"A",salary:50000},
+        {id:2,name:"B",salary:60000},
+        {id:3,name:"C",salary:55000}
+    ];
+});
+</script>
+
+</body>
+</html>

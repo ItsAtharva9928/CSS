@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<style>.e{color:red;}</style>
+</head>
+
+<body ng-controller="myCtrl">
+<h3>New Employee Registration</h3>
+<form name="empForm" novalidate>
+
+Name:
+<input type="text" name="n" ng-model="emp.name" required>
+<span ng-show="empForm.n.$touched && empForm.n.$invalid">Required</span><br><br>
+
+Password:
+<input type="password" name="p" ng-model="emp.password" required>
+<span ng-show="empForm.p.$touched && empForm.p.$invalid">Invalid</span><br><br>
+
+Gender:
+<input type="radio" name="g" ng-model="emp.gender" value="Male" required>Male
+<input type="radio" name="g" ng-model="emp.gender" value="Female" required>Female<br><br>
+
+Skills:
+<input type="checkbox" name="s1" ng-model="emp.java">Java
+<input type="checkbox" name="s2" ng-model="emp.angular">Python<br><br>
+
+Department:
+<select name="d" ng-model="emp.department" required>
+  <option value="">Select Department</option>
+  <option value="IT">IT</option>
+  <option value="HR">HR</option>
+</select><br><br>
+<span ng-show="empForm.d.$touched && empForm.d.$invalid">Required</span><br><br>
+
+<button type="button">Submit</button>
+</form>
+<h3>Entered Details</h3>
+Name: {{emp.name}}<br>
+Password: {{emp.password}}<br>
+Gender: {{emp.gender}}<br>
+Skills: {{emp.java ? 'Java ' : ''}}{{emp.angular ? 'Python' : ''}}<br>
+Department: {{emp.department}}<br>
+<script>
+angular.module('myApp', []).controller('myCtrl', function($scope) {
+  $scope.emp = {};
+});
+</script>
+</body>
+</html>

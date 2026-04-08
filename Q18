@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-app="myApp" ng-controller="myCtrl">
+
+<h2>Change Color of the Button</h2>
+
+<button ng-click="changeColor()" ng-style="btnStyle">
+ Click Me
+</button>
+
+<script>
+var app = angular.module("myApp", []);
+app.controller("myCtrl", function($scope) {
+
+    $scope.btnStyle = {};
+
+    $scope.changeColor = function() {
+        $scope.btnStyle = { "background-color": "yellow" };
+    };
+
+});
+</script>
+
+</body>
+</html>

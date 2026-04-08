@@ -1,0 +1,28 @@
+<!Doctype html>
+<html ng-app="myApp">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h3>Select Date</h3>
+
+<input type="date" ng-model="userDate">
+
+<h3>Formatted Date</h3>
+
+<p>dd-MM-yyyy: {{ userDate | date: 'dd-MM-yyyy' }}</p>
+<p>MM/dd/yyyy: {{ userDate | date: 'MM/dd/yyyy' }}</p>
+<p>Full Date: {{ userDate | date: 'fullDate' }}</p>
+<p>Short Date: {{ userDate | date: 'shortDate' }}</p>
+
+<script>
+var app = angular.module("myApp", []);
+app.controller("myCtrl", function($scope) {
+    $scope.userDate = new Date();
+});
+</script>
+
+</body>
+</html>

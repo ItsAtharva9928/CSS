@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+<h3>User Registration</h3>
+<form name="UserForm">
+
+Name: 
+<input type="text" name="uname" ng-model="user.name">
+<span ng-show="submitted && !user.name">Required</span><br><br>
+
+Password:
+<input type="password" name="upassword" ng-model="user.password">
+<span ng-show="submitted && !user.password">Required</span><br><br>
+
+Gender:
+<input type="radio" name="gender" ng-model="user.gender" value="Male">Male
+<input type="radio" name="gender" ng-model="user.gender" value="Female">Female
+<span ng-show="submitted && !user.gender">Required</span><br><br>
+
+Course:
+<select name="course" ng-model="user.course">
+    <option value="">Select</option>
+    <option value="BTech">BTech</option>
+    <option value="MBA">MBA</option>
+</select>
+<span ng-show="submitted && !user.course">Required</span><br><br>
+
+<button ng-click="show()">Submit</button>
+</form>
+
+<script>
+angular.module("myApp", [])
+.controller("myCtrl", function($scope){
+    $scope.user = {};
+    $scope.submitted = false;
+    $scope.show = function() {
+        $scope.submitted = true;
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!Doctype html>
+<html ng-app="myApp">
+<head>
+ <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h3> Full Name in Capital Letter</h3>
+
+First Name:
+<input type="text" ng-model="fname">
+<br><br>
+
+Last Name:
+<input type="text" ng-model="lname">
+<br><br>
+
+<b>Full Name</b>
+{{ (fname + ' ' + lname) | uppercase }}
+
+<script>
+var app = angular.module("myApp", []);
+app.controller("myCtrl", function($scope) {
+    $scope.fname = "";
+    $scope.lname = "";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+import React from "react";
+
+function App() {
+
+  const greet = (name) => {
+    alert(`Hello ${name}`);
+  };
+
+  return (
+    <div>
+      <Child sendFunction={greet} />
+    </div>
+  );
+}
+
+function Child({ sendFunction }) {
+  return (
+    <button onClick={() => sendFunction("ABC")}>
+      Click Me
+    </button>
+  );
+}
+
+export default App;

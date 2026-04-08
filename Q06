@@ -1,0 +1,20 @@
+<!DOCTYPE HTML>
+<HTML>
+<BODY>
+<P ID="SHOW"></P>
+
+<SCRIPT>
+var person = {
+ "Name" : "DYP",
+ "Age" : 19,
+ "City" : "Sangli"
+};
+
+document.getElementById("SHOW").innerHTML =
+ "Name : " + person.Name + "<br>" +
+ "Age : " + person.Age + "<br>" +
+ "City : " + person.City;
+</SCRIPT>
+
+</BODY>
+</HTML>

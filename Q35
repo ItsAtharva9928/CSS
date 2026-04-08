@@ -1,0 +1,21 @@
+import React from "react";
+
+function App() {
+
+  const subjects = ["English", "Math", "Science", "History"];
+
+  return (
+    <div>
+      <h2>Subjects List</h2>
+
+      {subjects.map((subject, index) => (
+        <p key={index}>
+          {index + 1}. {subject}
+        </p>
+      ))}
+
+    </div>
+  );
+}
+
+export default App;

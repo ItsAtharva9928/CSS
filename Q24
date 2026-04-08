@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+table {
+ border-collapse: collapse;
+ width: 20%;
+}
+
+th, td {
+ border: 1px solid black;
+ padding: 8px;
+ text-align: center;
+}
+
+.evenRow {
+ background-color: lightblue;
+}
+
+.oddRow {
+ background-color: lightpink;
+}
+</style>
+
+</head>
+
+<body ng-controller="myCtrl">
+
+<h3>Student Table</h3>
+
+<table>
+<tr>
+<th>Roll No</th>
+<th>Name</th>
+<th>Marks</th>
+</tr>
+
+<tr ng-repeat="s in students | orderBy:'name'" ng-class="{evenRow:$even, oddRow:$odd}">
+<td>{{s.roll}}</td>
+<td>{{s.name | uppercase}}</td>
+<td>{{s.marks}}</td>
+</tr>
+
+</table>
+
+<script>
+var app = angular.module("myApp", []);
+app.controller("myCtrl", function($scope) {
+
+    $scope.students = [
+        {roll:1, name:"Anup", marks:80},
+        {roll:2, name:"Neha", marks:75},
+        {roll:3, name:"Ravi", marks:60},
+        {roll:4, name:"Seema", marks:90},
+        {roll:5, name:"Kiran", marks:70},
+        {roll:6, name:"Sneha", marks:85},
+        {roll:7, name:"Vijay", marks:65},
+        {roll:8, name:"Anita", marks:88},
+        {roll:9, name:"Suresh", marks:72},
+        {roll:10, name:"Meena", marks:95}
+    ];
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+table {
+ border-collapse: collapse;
+ width: 20%;
+}
+
+th, td {
+ border: 1px solid black;
+ padding: 8px;
+ text-align: center;
+}
+
+.evenRow {
+ background-color: white;
+}
+
+.oddRow {
+ background-color: lightgreen;
+}
+</style>
+
+</head>
+
+<body ng-controller="myCtrl">
+
+<h3>Employee Table</h3>
+
+<table>
+<tr>
+<th>Emp ID</th>
+<th>Emp Name</th>
+<th>Salary</th>
+</tr>
+
+<tr ng-repeat="e in Employees | orderBy:'name'" ng-class="{evenRow:$even, oddRow:$odd}">
+<td>{{e.empid}}</td>
+<td>{{e.ename | uppercase}}</td>
+<td>{{e.salary}}</td>
+</tr>
+
+</table>
+
+<script>
+var app = angular.module("myApp", []);
+app.controller("myCtrl", function($scope) {
+
+    $scope.Employees = [
+        {empid:100, ename:"Anup", salary:80000},
+        {empid:101, ename:"Neha", salary:75000},
+        {empid:102, ename:"Ravi", salary:60000},
+        {empid:103, ename:"Seema", salary:90000},
+        {empid:104, ename:"Kiran", salary:70000},
+        {empid:105, ename:"Sneha", salary:85000},
+        {empid:106, ename:"Vijay", salary:65000},
+        {empid:107, ename:"Anita", salary:88000},
+        {empid:108, ename:"Suresh", salary:72000},
+        {empid:109, ename:"Meena", salary:95000}
+    ];
+
+});
+</script>
+
+</body>
+</html>

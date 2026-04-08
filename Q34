@@ -1,0 +1,19 @@
+import React from "react";
+
+function App() {
+
+  const students = ["Khushi", "Vishal", "Atharava"];
+
+  return (
+    <div>
+      <h2>Student List (Without Key)</h2>
+
+      {students.map((studentName) => (
+        <p>{studentName}</p>
+      ))}
+
+    </div>
+  );
+}
+
+export default App;

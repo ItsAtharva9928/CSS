@@ -1,0 +1,20 @@
+<!DOCTYPE HTML>
+<HTML>
+<BODY>
+<P ID="SHOW"></P>
+
+<SCRIPT>
+var Student = {
+ "RollNumber" : 3262,
+ "Name" : "DYP",
+ "Marks" : 89
+};
+
+document.getElementById("SHOW").innerHTML =
+ "Roll Number : " + Student.RollNumber + "<br>" +
+ "Name : " + Student.Name + "<br>" +
+ "Marks : " + Student.Marks;
+</SCRIPT>
+
+</BODY>
+</HTML>

@@ -1,0 +1,21 @@
+import React from "react";
+import "./style.css";
+import styles from "./style.module.css";
+
+function App() {
+  return (
+    <div>
+      <h2 style={{ color: "red" }}>Inline CSS Example</h2>
+
+      <h2 className="normalStyle">
+        Stylesheet CSS Example
+      </h2>
+
+      <h2 className={styles.moduleStyle}>
+        CSS Module Example
+      </h2>
+    </div>
+  );
+}
+
+export default App;

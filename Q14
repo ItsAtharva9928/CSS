@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html ng-app="empApp">
+<head>
+<title>Employee Form</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+.e { color:red; }
+</style>
+
+</head>
+
+<body ng-controller="empCtrl">
+
+<h3>New Employee Registration</h3>
+
+<form name="f1" novalidate>
+
+Employee Name:
+<input type="text" name="n" ng-model="emp.name" required>
+<span class="e" ng-show="f1.n.$touched && f1.n.$invalid">Required</span>
+<br><br>
+
+Email:
+<input type="email" name="e" ng-model="emp.email" required>
+<span class="e" ng-show="f1.e.$touched && f1.e.$invalid">Invalid</span>
+<br><br>
+
+Mobile:
+<input type="text" name="m" ng-model="emp.mobile"
+ng-pattern="/^[0-9]{10}$/" required>
+<span class="e" ng-show="f1.m.$touched && f1.m.$invalid">
+Enter 10 digits
+</span>
+<br><br>
+
+Department:
+<select name="d" ng-model="emp.dept" required>
+<option value="">Select</option>
+<option>IT</option>
+<option>HR</option>
+<option>Finance</option>
+</select>
+<span class="e" ng-show="f1.d.$touched && f1.d.$invalid">
+Select Department
+</span>
+<br><br>
+
+Gender:
+<select name="g" ng-model="emp.gender" required>
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+<span class="e" ng-show="f1.g.$touched && f1.g.$invalid">
+Select Gender
+</span>
+<br><br>
+
+<button type="button" ng-click="reg()" ng-disabled="f1.$invalid">
+Register
+</button>
+
+</form>
+
+<!-- Output -->
+<div ng-show="submitted">
+<h3>Entered Employee Details</h3>
+Name: {{emp.name}} <br>
+Email: {{emp.email}} <br>
+Mobile: {{emp.mobile}} <br>
+Department: {{emp.dept}} <br>
+Gender: {{emp.gender}} <br>
+</div>
+
+<script>
+angular.module("empApp", [])
+.controller("empCtrl", function($scope){
+    $scope.emp = {};
+    $scope.submitted = false;
+
+    $scope.reg = function(){
+        $scope.submitted = true;
+    };
+});
+</script>
+
+</body>
+</html>
